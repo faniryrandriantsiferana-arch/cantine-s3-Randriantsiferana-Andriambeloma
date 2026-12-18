@@ -5,24 +5,25 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
-// Page d'accueil : formulaire de réservation et liste des réservations.
+
 Flight::route('GET /', function () {
     $pdo = Database::connexion();
 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => null,        // texte affiché en haut de page
-        'type' => 'succes',       // 'succes' ou 'erreur'
-        'saisie' => [],           // valeurs à remettre dans le formulaire
+        'message' => null,        
+        'type' => 'succes',       
+        'saisie' => [],           
         'dateJour' => '2026-03-02',
     ]);
 });
 
-// Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+
 function afficherAccueil(string $message, string $type, array $saisie, string $dateJour): void
 {
     $pdo = Database::connexion();
@@ -40,17 +41,61 @@ function afficherAccueil(string $message, string $type, array $saisie, string $d
 Flight::route('POST /reserver', function () {
     $donnees = Flight::request()->data->getData();
 
-    $saisie = [
-        'client'     => (string) ($donnees['client'] ?? ''),
-        'menu'       => (string) ($donnees['menu'] ?? ''),
-        'couverts'   => (string) ($donnees['couverts'] ?? ''),
-        'date_debut' => (string) ($donnees['date_debut'] ?? ''),
-        'date_fin'   => (string) ($donnees['date_fin'] ?? ''),
-    ];
-    $dateJour = (string) ($donnees['date_jour'] ?? '2026-03-02');
+    $client = '';
+    if (isset($donnees['client'])) {
+        $client = (string) $donnees['client'];
+    }
+
+    $menu = '';
+    if (isset($donnees['menu'])) {
+        $menu = (string) $donnees['menu'];
+    }
+
+    $couverts = '';
+    if (isset($donnees['couverts'])) {
+        $couverts = (string) $donnees['couverts'];
+    }
+
+    $dateDebut = '';
+    if (isset($donnees['date_debut'])) {
+        $dateDebut = (string) $donnees['date_debut'];
+    }
+
+    $dateFin = '';
+    if (isset($donnees['date_fin'])) {
+        $dateFin = (string) $donnees['date_fin'];
+    }
 
     
+    $dateJour = '2026-03-02';
+    if (isset($donnees['date_jour'])) {
+        $dateJour = (string) $donnees['date_jour'];
+    }
+
+    $saisie = [
+        'client'     => $client,
+        'menu'       => $menu,
+        'couverts'   => $couverts,
+        'date_debut' => $dateDebut,
+        'date_fin'   => $dateFin,
+    ];
+
     $pdo = Database::connexion();
+
+
+    $erreur = Validation::r1($saisie, $pdo);
+    if ($erreur !== null) {
+        afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
+        return;
+    }
+
+
+    $erreur = Validation::r2($saisie);
+    if ($erreur !== null) {
+        afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
+        return;
+    }
+
     $stmt = $pdo->prepare(
         'INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)

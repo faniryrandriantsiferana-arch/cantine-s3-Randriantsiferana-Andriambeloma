@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Le navigateur ne suffit pas, car l'utilisateur peut facilement contourner ses vérifications, par exemple en modifiant le formulaire ou en envoyant directement une requête au serveur. C'est donc le code PHP qui doit vérifier les données et s'assurer que toutes les règles sont respectées : le menu doit exister, la date doit être valide et la réservation ne doit pas dépasser 5 jours.
+2. Elle est prise en compte dans la requête SQL de R4 avec `statut = 'confirmee'`. Sans cette condition, les réservations annulées seraient aussi comptées, ce qui pourrait faire croire à Mme Hanta que certains jours sont complets alors qu'il reste des places.
+3. Parce que certaines règles dépendent des précédentes. Par exemple, R2 doit vérifier les dates avant que R3 puisse les comparer. Cela permet aussi d'afficher une seule erreur à la fois. Si le nom est vide et la date incorrecte, seul le message de R1 s'affichera.
 
 ### Niveau 2
 
