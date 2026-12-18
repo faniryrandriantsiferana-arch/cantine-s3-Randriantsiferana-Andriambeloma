@@ -14,8 +14,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---------- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-| 18/12/2026 |       |                |                                 |                                          |
-|            |       |                |                                 |                                          |
+| 18/12/2026 | t3    | 9a38027        | N1-15 /  N1-24                  | RANDRIANTSIFERANA Faniry Nathanael       |
+| 18/12/2026 | t4    |                |                                 |                                          |
 |            |       |                |                                 |                                          |
 
 ## Difficultés rencontrées
