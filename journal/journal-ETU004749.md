@@ -14,8 +14,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---------- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-| 18/12/2026 | T1    | 8a353fd        |                                 | Andriambeloma Medrika Andrerew           |
-|            |       |                |                                 |                                          |
+| 18/12/2026 | T1    | 8a353fd        |                                 | Andriambeloma Medrika Andrerew a relu    |
+| 18/12/2026 | T2    | 25862c1        | N1-01 à N1-14                   | Andriambeloma Medrika Andrerew a relu    |
 |            |       |                |                                 |                                          |
 
 ## Difficultés rencontrées
