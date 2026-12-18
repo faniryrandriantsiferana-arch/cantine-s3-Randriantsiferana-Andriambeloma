@@ -15,7 +15,8 @@ Une ligne par tâche (ou par correction importante).
 | Date       | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---------- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
 | 18/12/2026 | t3    | 9a38027        | N1-15 /  N1-24                  | RANDRIANTSIFERANA Faniry Nathanael       |
-| 18/12/2026 | t4    | 219e62f        | N1-01 / N1-14                   | ANDRIAMBELOMA Mendrika Andrew            |
+| 18/12/2026 | t4    | 920410a        | N1-01 / N1-14                   | ANDRIAMBELOMA Mendrika Andrew            |
+| 18/12/2026 | t5    | 239087a        |                                 | RANDRIANTSIFERANA Faniry Nathanael       |
 |            |       |                |                                 |                                          |
 
 ## Difficultés rencontrées
