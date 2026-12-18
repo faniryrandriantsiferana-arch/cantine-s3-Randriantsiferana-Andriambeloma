@@ -17,7 +17,7 @@ Une ligne par tâche (ou par correction importante).
 | 18/12/2026 | T1    | 8a353fd        |                                 | Andriambeloma Medrika Andrerew a relu      |     |
 | 18/12/2026 | T2    | 25862c1        | N1-01 à N1-14                   | Andriambeloma Medrika Andrerew a relu      |     |
 | 18/12/2026 | T4    | feee415        | N1-15 a N1-24                   | Randriantsiferana Faniry Nathanael a relui |     |
-|            |       |                |                                 |                                            |     |
+| 18/12/2026 | T5    | 282d726        |                                 | Andriambeloma Medrika Andrerew a relu      |     |
 
 ## Difficultés rencontrées
 
