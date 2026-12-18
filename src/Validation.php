@@ -13,12 +13,12 @@ class Validation
     {
         $longueur = mb_strlen(trim($saisie['client']));
         if ($longueur < 1 || $longueur > 40) {
-            return 'R1 : le nom du client doit compter de 1 à 40 caractères.';
+            return 'R1 : le nom du client doit compter de 1 a 40 caracteres.';
         }
 
         $couverts = $saisie['couverts'];
         if (preg_match('/^[0-9]+$/', $couverts) !== 1 || (int) $couverts < 1 || (int) $couverts > 50) {
-            return 'R1 : le nombre de couverts doit être un entier de 1 à 50.';
+            return 'R1 : le nombre de couverts doit etre un entier de 1 a 50.';
         }
 
 
@@ -41,13 +41,13 @@ class Validation
             return 'R2 : les dates doivent être au format AAAA-MM-JJ et exister vraiment.';
         }
         if ($fin < $debut) {
-            return 'R2 : la date de fin ne peut pas être avant la date de début.';
+            return 'R2 : la date de fin ne peut pas etre avant la date de debut.';
         }
 
-        // +1 car le premier et le dernier jour comptent
+
         $duree = (int) $debut->diff($fin)->format('%a') + 1;
         if ($duree > 5) {
-            return 'R2 : la réservation ne peut pas durer plus de 5 jours.';
+            return 'R2 : la reservation ne peut pas durer plus de 5 jours.';
         }
 
         return null;

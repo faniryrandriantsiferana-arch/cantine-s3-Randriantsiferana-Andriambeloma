@@ -9,27 +9,25 @@ use PDO;
 
 class Disponibilite
 {
-    /** R3 : le premier jour doit tomber au moins 2 jours après la date du jour. */
     public static function r3(array $saisie, string $dateJour): ?string
     {
         $jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
         $debut = DateTime::createFromFormat('!Y-m-d', $saisie['date_debut']);
 
         if ($jour === false || $debut === false) {
-            return 'R3 : la date du jour ou la date de début est invalide.';
+            return 'R3 : la date du jour ou la date de debut est invalide.';
         }
 
-        // Écart en jours (négatif si le début est avant la date du jour)
+       
         $ecart = (int) $jour->diff($debut)->format('%r%a');
 
         if ($ecart < 2) {
-            return 'R3 : le premier jour doit être au moins 2 jours après la date du jour.';
+            return 'R3 : le premier jour doit etre au moins 2 jours apres la date du jour.';
         }
 
         return null;
     }
 
-    /** R4 : pour chaque jour de la période, déjà réservé + demandé <= 120. */
     public static function r4(array $saisie, PDO $pdo): ?string
     {
         $jour = new DateTime($saisie['date_debut']);

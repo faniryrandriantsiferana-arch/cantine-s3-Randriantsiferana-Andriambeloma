@@ -7,6 +7,17 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use App\Validation;
 use App\Disponibilite;
+use App\Prix;
+
+
+
+
+
+
+
+
+
+
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -109,12 +120,24 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $stmtPrix = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+    $stmtPrix->execute([':code' => $saisie['menu']]);
+    $prixCouvert = (int) $stmtPrix->fetchColumn();
+
+    $montant = Prix::calculer(
+        $prixCouvert,
+        (int) $saisie['couverts'],
+        $saisie['date_debut'],
+        $saisie['date_fin'],
+        $dateJour
+    );
+
 
     $stmt = $pdo->prepare(
         'INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
          VALUES
-            (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
+            (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)'
     );
     $stmt->execute([
         ':client'           => trim($saisie['client']),
@@ -122,11 +145,12 @@ Flight::route('POST /reserver', function () {
         ':couverts'         => (int) $saisie['couverts'],
         ':date_debut'       => $saisie['date_debut'],
         ':date_fin'         => $saisie['date_fin'],
+        ':montant'          => $montant,
         ':statut'           => 'confirmee',
         ':date_reservation' => $dateJour,
     ]);
 
-    afficherAccueil('Réservation n° ' . $pdo->lastInsertId() . ' enregistrée.', 'succes', [], $dateJour);
+    afficherAccueil('Reservation n° ' . $pdo->lastInsertId() . ' enregistree. Montant : ' . number_format($montant, 0, '', ' ') . ' Ar.', 'succes', [], $dateJour);
 });
 
 Flight::start();
