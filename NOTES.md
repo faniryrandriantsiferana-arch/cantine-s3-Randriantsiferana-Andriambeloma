@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|            | Nom et prénom                      | Numéro d'étudiant | Identifiant GitHub ou GitLab     |
+| ---------- | ---------------------------------- | ----------------- | -------------------------------- |
+| Étudiant A | RANDRIANTSIFERANA Faniry Nathanael | ETU004749         | faniryrandriantsiferana-arch     |
+| Étudiant B | ANDRIAMBELOMA Mendrika Andrew      | ETU004702         | andriambelomamendrikaandrew-sudo |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/faniryrandriantsiferana-arch/cantine-s3-Randriantsiferana-Andriambeloma.git
 
 ---
 
