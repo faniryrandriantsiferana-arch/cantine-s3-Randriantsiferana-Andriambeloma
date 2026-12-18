@@ -11,10 +11,10 @@
 
 Une ligne par demande.
 
-| N°  | Date       | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
-| --- | ---------- | ----- | ---------------- | ------------------------------------------------ | ------------------ | -------------- |
-| 1   | 18/12/2026 |       |                  |                                                  |                    |                |
-| 2   |            |       |                  |                                                  |                    |                |
+| N°  | Date       | Outil    | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite  | Hash du commit |
+| --- | ---------- | -------- | ---------------- | ------------------------------------------------ | ------------------- | -------------- |
+| 1   | 18/12/2026 | chat gpt | cle ssh          | reponse gardee                                   | pas de verification | 2a14ea5        |
+| 2   |            |          |                  |                                                  |                     |                |
 
 ## Bilan personnel
 

@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\Validation;
+use App\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -83,6 +84,7 @@ Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
 
 
+
     $erreur = Validation::r1($saisie, $pdo);
     if ($erreur !== null) {
         afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
@@ -95,6 +97,18 @@ Flight::route('POST /reserver', function () {
         afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
         return;
     }
+    $erreur = Disponibilite::r3($saisie, $dateJour);
+    if ($erreur !== null) {
+        afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
+        return;
+    }
+
+    $erreur = Disponibilite::r4($saisie, $pdo);
+    if ($erreur !== null) {
+        afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
+        return;
+    }
+
 
     $stmt = $pdo->prepare(
         'INSERT INTO reservations
